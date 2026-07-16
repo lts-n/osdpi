@@ -1,0 +1,1 @@
+primary = "https://osd-repo.rf.gd/"
