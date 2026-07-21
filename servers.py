@@ -1,1 +1,1 @@
-primary = "https://osd-repo.rf.gd/"
+primary = "http://lts-n.github.io/osd-repo/"
