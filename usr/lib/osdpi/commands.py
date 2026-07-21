@@ -1,6 +1,6 @@
 import subprocess
-from servers import primary as server
-from Version import Version
+from .servers import primary as server
+from .Version import Version
 def install(package):
     try: 
         print(f"osdpi: Downloading {server}{package}.deb")

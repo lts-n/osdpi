@@ -6,7 +6,7 @@ class Command:
         self.func = func
         registry[name] = self
 
-import commands
+from . import commands
 
 Command("install", commands.install)
 Command("remove", commands.remove)
