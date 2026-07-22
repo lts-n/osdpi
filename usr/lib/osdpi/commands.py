@@ -1,6 +1,7 @@
 import subprocess
 from .servers import primary as server
 from .Version import Version
+import pickle
 def install(package):
     try: 
         print(f"osdpi: Downloading {server}{package}.deb")
@@ -14,6 +15,17 @@ def install(package):
     except:
         print(f"osdpi: Failed to install {server}{package}.deb")
         return 1
+    try:
+        print(f"osdpi: Adding {package} to installed.pkl...")
+        with open("installed.pkl", "rb") as f:
+            installed = pickle.load(f)
+        installed.append(package)
+        with open("installed.pkl", "wb") as f:
+            pickle.dump(installed, f)
+        
+    except:
+        print(f"osdpi: Failed to add package to installed.pkl")
+        return 1
     try: 
         print(f"osdpi: Cleaning up temporary files...")
         subprocess.call(["rm", "-rf", f"/tmp/osdpi/"])
@@ -23,6 +35,16 @@ def install(package):
     
     print(f"osdpi: Successfully installed {package}.deb")
 def remove(package):
+    try:
+        print(f"osdpi: consulting if it's possible...")
+        with open("installed.pkl", "rb") as f:
+            installed = pickle.load(f)
+        if package not in installed:
+            print(f"osdpi: {package} is not installed")
+            return 1
+    except:
+        print(f"osdpi: Failed to consult installed.pkl")
+        return 1
     try: 
         print(f"osdpi: Removing {package}")
         subprocess.call(["dpkg", "-r", package])
