@@ -96,11 +96,6 @@ La configuración del repositorio se encuentra en `usr/lib/osdpi/servers.py`.
 - **servers.py**: Configuración del servidor de repositorio
 - **Version.py**: Gestión de número de versión
 
-### Agregar un nuevo comando
-
-1. Agrega la función en `commands.py`
-2. Registra el comando en `Command.py` usando `Command("nombre", funcion)`
-
 ## Acerca de OSD
 
 OSD (Open Software Distribution) es una distribución GNU/Linux basada en Ubuntu cuyas características principales son:
