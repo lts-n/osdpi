@@ -11,7 +11,7 @@
 
 ## Requisitos
 
-- Python 3
+- Python 3.12 o superior (recomendado, versiones anteriores no probadas)
 - `wget` (para descargar paquetes)
 - `dpkg` (para gestionar paquetes `.deb`)
 - Linux (preferiblemente OSD) 

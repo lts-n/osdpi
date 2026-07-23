@@ -47,6 +47,11 @@ def remove(package):
         return 1
     try: 
         print(f"osdpi: Removing {package}")
+        with open("installed.pkl", "rb") as f:
+            installed = pickle.load(f)
+        installed.remove(package)
+        with open("installed.pkl", "wb") as f:
+            pickle.dump(installed, f)
         subprocess.call(["dpkg", "-r", package])
     except:
         print(f"osdpi: Failed to remove {package}")
